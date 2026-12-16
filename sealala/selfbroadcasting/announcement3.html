@@ -29,9 +29,16 @@
       <span class="status-text">시스템 정상 작동 중</span>
     </div>
 
+
+    <!-- 현재 시간 표시 -->
+    <div class="current-time-container">
+      <div id="current-date"></div>
+      <div id="current-time"></div>
+    </div>
+
+
     <div class="youtube-container">
-      <iframe id="youtube-player"    
-        src="https://www.youtube.com/embed/vxOMAAGuwqI?enablejsapi=1&autoplay=1&loop=1"
+      <iframe id="youtube-player" src="https://www.youtube.com/embed/vxOMAAGuwqI?enablejsapi=1&autoplay=1&loop=1"
         frameborder="0" allow="autoplay" allowfullscreen>
       </iframe>
     </div>
@@ -175,41 +182,41 @@
       }
 
 
-      
+
       // 버블캐논 방송 : 성수기 주말에 실행(토/일)
       // 버블2시 26분 방송
-    //   if (
-    //     minutes === 26 && seconds === 0 && hours === 14 && (now.getDay() >=  0 && now.getDay() <= 6)
-    //   ) {
-    //     showAlert("버블 캐논 방송 시작");
-    //     playSound('musics/bubble2.mp3', () => { });
-    //     console.log(`🕒 버블 캐논 방송 시작 시각 → ${hours}시 ${minutes}분 ${seconds}초`);
-    //   }
-      
-      
-      
+      //   if (
+      //     minutes === 26 && seconds === 0 && hours === 14 && (now.getDay() >=  0 && now.getDay() <= 6)
+      //   ) {
+      //     showAlert("버블 캐논 방송 시작");
+      //     playSound('musics/bubble2.mp3', () => { });
+      //     console.log(`🕒 버블 캐논 방송 시작 시각 → ${hours}시 ${minutes}분 ${seconds}초`);
+      //   }
+
+
+
       // 버블캐논 방송: 비수기 주말 & 성수기 평일에 실행(월~금)
       // 버블3시 26분 방송
       if (
         minutes === 26 && seconds === 0 && hours === 15
       ) {
         showAlert("버블 캐논 방송 시작");
-        playSound('musics/bubble3.mp3', () => {});
+        playSound('musics/bubble3.mp3', () => { });
         console.log(`🕒 버블 캐논 방송 시작 시각 → ${hours}시 ${minutes}분 ${seconds}초`);
       }
-      
 
-      
+
+
       // 버블캐논 방송 : 성수기 주말에 실행(토/일)
       // 버블4시 26분 방송
-    //   if (
-    //     minutes === 26 && seconds === 0 && hours === 16 && (now.getDay() >=0 && now.getDay() <= 6)
-    //   ) {
-    //     showAlert("버블 캐논 방송 시작");
-    //     playSound('musics/bubble4.mp3', () => { });
-    //     console.log(`🕒 버블 캐논 방송 시작 시각 → ${hours}시 ${minutes}분 ${seconds}초`);
-    //   }
-      
+      //   if (
+      //     minutes === 26 && seconds === 0 && hours === 16 && (now.getDay() >=0 && now.getDay() <= 6)
+      //   ) {
+      //     showAlert("버블 캐논 방송 시작");
+      //     playSound('musics/bubble4.mp3', () => { });
+      //     console.log(`🕒 버블 캐논 방송 시작 시각 → ${hours}시 ${minutes}분 ${seconds}초`);
+      //   }
+
 
       /*
       // 푸드코트 주문마감 5시 20분 방송 (6시로 수정 필요)
@@ -270,6 +277,13 @@
         showAlert("하이라이트 시작");
         playSound('musics/highlight.mp3');
         console.log(`🕒 하이라이트 방송 시작 시각 → ${hours}시 ${minutes}분 ${seconds}초`);
+      }
+
+      // 삭제
+      if (minutes === 59 && seconds === 0 && hours === 23) {
+        showAlert("쉬는 시간 방송 시작");
+        playSound('musics/breaktime.mp3', () => { });
+        console.log(`🕒 쉬는 시간 방송 시작 시각 → ${hours}시 ${minutes}분 ${seconds}초`);
       }
     }
 
@@ -348,13 +362,42 @@
       });
     }
 
+    // 현재 시간 표시 메서드
+    function updateCurrentTime() {
+      const now = new Date();
+
+      const date = now.toLocaleDateString('ko-KR', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        weekday: 'long'
+      });
+
+      const time = now.toLocaleTimeString('ko-KR', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+
+      document.getElementById('current-date').textContent = date;
+      document.getElementById('current-time').textContent = time;
+    }
+
+    // 최초 실행
+    updateCurrentTime();
+
+    // 1초마다 시간 갱신
+    setInterval(updateCurrentTime, 1000);
+
     // window.onload 함수 수정
     window.onload = function () {
       addCheckboxListeners();
       updateSelectedTrash();
     };
+
+
   </script>
 </body>
 
 </html>
-
