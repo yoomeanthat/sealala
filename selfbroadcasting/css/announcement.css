@@ -440,3 +440,64 @@ textarea:focus {
     width: 100%;
   }
 }
+
+
+
+/* 노래 목록 전체 영역 */
+.youtube-search-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+  margin: 20px auto;
+}
+
+/* 각 리스트 영역 */
+.music-list-container {
+  display: flex;
+  flex-direction: column;
+  width: 200px;
+  gap: 8px;
+}
+
+/* 리스트 제목 */
+.music-list-container label {
+  font-size: 15px;
+  font-weight: 700;
+  color: #333;
+}
+
+/* Listbox */
+.music-list-container select {
+  width: 100%;
+  height: 130px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #fff;
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.music-list-container select option {
+  padding: 7px;
+}
+
+.music-list-container select:focus {
+  outline: 2px solid #4da6ff;
+  border-color: #4da6ff;
+}
+
+/* 모바일 대응 */
+@media (max-width: 768px) {
+  .youtube-search-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .music-list-container {
+    width: 100%;
+    max-width: 300px;
+  }
+}
