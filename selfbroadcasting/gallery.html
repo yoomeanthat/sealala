@@ -4,10 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>윤배 사진 모음집</title>
+    <title>gallery</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Poppins:wght@500;700&display=swap"
+        rel="stylesheet">
     <link href="css/gallery.css" rel="stylesheet">
 
 </head>
@@ -23,7 +25,7 @@
 
     <a href="#" class="home-button"></a>
 
-    <h1 class="page-title">윤배 사진 모음집</h1>
+    <h1 class="page-title">갤러리</h1>
 
     <!-- 윤배 갤러리 div -->
     <div class="gallery_wrap">
@@ -35,7 +37,7 @@
         <!-- 진행 상태 표시 바 -->
         <div class="progress-bar"></div>
         <!-- 이미지 카운터 -->
-        <div class="image-counter">1 / 14</div>
+        <div class="image-counter">1 / 10</div>
         <!-- 네비게이션 버튼 -->
         <div class="preBtn nav-button" onclick="prev()">&#10094;</div>
         <div class="nextBtn nav-button" onclick="next()">&#10095;</div>
@@ -45,47 +47,39 @@
 
     <script>
         // 윤배 갤러리 이미지 소스
-        let imgNames = ["images/간질윤배.jpg",
-            "images/은아식사윤배.jpg",
-            "images/윤배식사윾몬.jpg",
-            "images/발바닥냄새자위윤배.jpg",
-            "images/노린재키스윤배.jpg",
-            "images/노린재식사윤배.jpg",
-            "images/바이킹족과사진찍는윤배.jpg",
-            "images/간질황홀경윤배.jpg",
-            "images/야쿠자윤배.jpg",
-            "images/얼싸윤배.jpg",
-            "images/셀프거세윤배.jpg",
-            "images/로이더윤배.jpg",
-            "images/모기식사윤배.jpg",
-            "images/티키구이.jpg"
+        let imgNames = ["images/1.jpg",
+            "images/2.jpg",
+            "images/3.jpg",
+            "images/4.jpg",
+            "images/5.jpg",
+            "images/6.jpg",
+            "images/7.jpg",
+            "images/8.jpg",
+            "images/9.jpg",
+            "images/10.jpg"
         ];
 
         //윤배 이미지 title명 주기
-        let titleNames = ["간질윤배",
-            "은아식사윤배",
-            "윤배식사윾몬",
-            "발바닥냄새자위윤배",
-            "노린재키스윤배",
-            "노린재식사윤배",
-            "바이킹족과사진찍는윤배",
-            "간질황홀경윤배",
-            "야쿠자윤배",
-            "얼싸윤배",
-            "셀프거세윤배",
-            "로이더윤배",
-            "모기식사윤배",
-            "티키구이"
+        let titleNames = ["1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
         ];
 
         let index = 0;
         let animationInProgress = false;
-        
+
         // 도트 네비게이션 생성
         function createDots() {
             const dotNav = document.getElementById('dotNav');
             dotNav.innerHTML = '';
-            
+
             for (let i = 0; i < imgNames.length; i++) {
                 const dot = document.createElement('div');
                 dot.className = 'dot';
@@ -96,20 +90,20 @@
                 dotNav.appendChild(dot);
             }
         }
-        
+
         // 프로그레스 바 업데이트
         function updateProgress() {
             const progressBar = document.querySelector('.progress-bar');
             const width = ((index + 1) / imgNames.length) * 100;
             progressBar.style.width = `${width}%`;
         }
-        
+
         // 이미지 카운터 업데이트
         function updateCounter() {
             const counter = document.querySelector('.image-counter');
             counter.textContent = `${index + 1} / ${imgNames.length}`;
         }
-        
+
         // 도트 업데이트
         function updateDots() {
             const dots = document.querySelectorAll('.dot');
@@ -124,11 +118,11 @@
 
         function changeImage(newIndex, animation = 'fade') {
             if (animationInProgress || newIndex === index) return;
-            
+
             animationInProgress = true;
             let gallery = document.querySelector(".gallery");
             let title = document.querySelector(".title");
-            
+
             // 현재 이미지 페이드 아웃
             if (animation === 'slide-left') {
                 gallery.classList.add('slide-out');
@@ -137,16 +131,16 @@
             } else {
                 gallery.style.opacity = 0;
             }
-            
+
             setTimeout(() => {
                 index = newIndex;
-                
+
                 // 이미지 변경
                 gallery.style.backgroundImage = `url(${imgNames[index]})`;
-                
+
                 // 애니메이션 클래스 제거
                 gallery.classList.remove('slide-out');
-                
+
                 // 새 애니메이션 추가
                 if (animation === 'slide-left') {
                     gallery.classList.add('slide-in');
@@ -157,27 +151,27 @@
                 } else {
                     gallery.style.opacity = 1;
                 }
-                
+
                 // 타이틀 변경
                 title.innerHTML = titleNames[index];
-                
+
                 // 프로그레스 바, 카운터, 도트 업데이트
                 updateProgress();
                 updateCounter();
                 updateDots();
-                
+
                 // 애니메이션 종료 후 클래스 제거
                 setTimeout(() => {
                     gallery.classList.remove('slide-in', 'zoom-in');
                     animationInProgress = false;
                 }, 800);
-                
+
             }, 300);
         }
-        
+
         function goToImage(idx) {
             if (idx === index) return;
-            
+
             const animation = idx > index ? 'slide-left' : 'slide-right';
             changeImage(idx, animation);
         }
@@ -191,7 +185,7 @@
             let newIndex = (index - 1 + imgNames.length) % imgNames.length;
             changeImage(newIndex, 'slide-right');
         }
-        
+
         // 키보드 네비게이션
         document.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowRight') {
@@ -200,50 +194,62 @@
                 prev();
             }
         });
-        
+
         // 자동 슬라이드 타이머
         let slideTimer;
-        
+
         function startSlideTimer() {
             stopSlideTimer();
             slideTimer = setInterval(next, 7000); // 7초마다 다음 이미지
         }
-        
+
         function stopSlideTimer() {
             if (slideTimer) clearInterval(slideTimer);
         }
-        
+
         // 초기화
         document.addEventListener('DOMContentLoaded', () => {
+
+            // 첫 번째 이미지 및 제목 설정
+            const gallery = document.querySelector('.gallery');
+            const title = document.querySelector('.title');
+
+            gallery.style.backgroundImage = `url(${imgNames[index]})`;
+            title.textContent = titleNames[index];
+
+            // 도트 및 진행 상태 초기화
             createDots();
             updateProgress();
             updateCounter();
+
+            // 자동 슬라이드 시작
             startSlideTimer();
-            
+
             // 마우스 이벤트
-            const gallery = document.querySelector('.gallery_wrap');
-            gallery.addEventListener('mouseenter', stopSlideTimer);
-            gallery.addEventListener('mouseleave', startSlideTimer);
-            
+            const galleryWrap = document.querySelector('.gallery_wrap');
+            galleryWrap.addEventListener('mouseenter', stopSlideTimer);
+            galleryWrap.addEventListener('mouseleave', startSlideTimer);
+
             // 터치 이벤트 (스와이프)
             let touchStartX = 0;
             let touchEndX = 0;
-            
-            gallery.addEventListener('touchstart', (e) => {
+
+            galleryWrap.addEventListener('touchstart', (e) => {
                 touchStartX = e.changedTouches[0].screenX;
             });
-            
-            gallery.addEventListener('touchend', (e) => {
+
+            galleryWrap.addEventListener('touchend', (e) => {
                 touchEndX = e.changedTouches[0].screenX;
                 handleSwipe();
             });
-            
+
             function handleSwipe() {
                 const threshold = 50;
+
                 if (touchEndX - touchStartX > threshold) {
-                    prev(); // 오른쪽으로 스와이프
+                    prev();
                 } else if (touchStartX - touchEndX > threshold) {
-                    next(); // 왼쪽으로 스와이프
+                    next();
                 }
             }
         });
