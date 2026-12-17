@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-  <link href="css/announcement.css" rel="stylesheet">
+  <link href="css/announcement(christmas).css" rel="stylesheet">
 
   <script src="https://www.youtube.com/iframe_api"></script>
 </head>
@@ -29,10 +29,183 @@
       <span class="status-text">시스템 정상 작동 중</span>
     </div>
 
+
+    <!-- 현재 시간 표시 -->
+    <div class="current-time-container">
+      <div id="current-date"></div>
+      <div id="current-time"></div>
+    </div>
+
+    <!-- 유튜브 동영상 검색 및 변경 -->
+    <!-- 노래 목록 Listbox -->
+    <div class="youtube-search-container">
+
+
+      <!-- 신나는 노래 -->
+      <div class="music-list-container">
+        <label for="exciting-music">🎉 신나는 노래</label>
+        <select id="exciting-music" size="5">
+          <option value="">노래를 선택하세요</option>
+          <option value="088DhoP0SaU">10cm</option>
+          <option value="CBG8waSkazE">2Ne1</option>
+          <option value="6UMwAS-iPLQ">2025년 상반기 걸그룹 음악방송</option>
+          <option value="Qz7c28Y7v-E">김승민</option>
+          <option value="VIa37liT7Fk">데이식스</option>
+          <option value="dlUHtWr5FSY">데식, 엑디, 드래곤포니</option>
+          <option value="DdJlpCrtiCM">동요</option>
+          <option value="sYwBQvZIIes">무한도전 가요제 모음</option>
+          <option value="RCXr4IRfKfQ">메이플스토리 BGM</option>
+          <option value="FbWpvP-uVlo">시원한 느낌의 10cm, 로이킴 등</option>
+          <option value="3Snp0Gl-7Z8">실리카겔</option>
+          <option value="6ww68vgN1n8">슈스케 노래</option>
+          <option value="9TXTEDJ2CIQ">쏜애플</option>
+          <option value="i7fqdNW3pHo">싸이</option>
+          <option value="f1e-UpltyME">잔나비, WOODZ, 엔플라잉, Dragon Pony</option>
+          <option value="VoBxz3sF-0E">버스커버스커</option>
+          <option value="B57ZgrQtOls">여름 걸그룹 케이팝</option>
+          <option value="5YKL_1wbUnw">위너</option>
+          <option value="chBxJw-kYiQ">이무진</option>
+          <option value="_Lr5VTwYi1k">이무진</option>
+          <option value="MY8gu-1eb4s">이무진</option>
+          <option value="465SEfS20Xk">인디 락 (10cm, 장범준, 악뮤, 한로로 등)</option>
+          <option value="QMLkgtqdMtE">윤하</option>
+          <option value="PQspGBHl7y0">카트라이더 BGM</option>
+          <option value="5OLquHr1S4Y">케이팝 신나는 수록곡들</option>
+          <option value="QVd_ReE00k4">크리스마스</option>
+          <option value="wwr2nbSlSgs">테일즈런너 BGM</option>
+          <option value="04tmRBf9gdk">투니버스</option>
+          <option value="gRs2RYl6UmI">이찬혁 플레이리스트</option>
+          <option value="91EbkS1e0Jg">화사, 우즈 등 가을 노래</option>
+          <option value="-PkdqiIbcdA">악뮤 신곡 포함 노래 모음</option>
+          <option value="t61Lf-g87es">빅뱅</option>
+          <option value="LPlK4jCAeKI">2010s 여돌</option>
+          <option value="rpg89TGqwMs">인피니트 ^^♡</option>
+          <option value="ECeADxu25po">여름 페스티벌 공략집 (DAY6, LUCY, QWER 등)</option>
+          <option value="0h3yfnF6SpI">2026년 8월 K-POP 인기 Playlist</option>
+          <option value="kiyyEvsJ8Ys">우원재 플리</option>
+          <option value="8wrFVWC3WDc">코리안 힙합의 수장 AOMG</option>
+          <option value="vhHAsUWPUp8">Bruno Mars playlist</option>
+          <option value="vxOMAAGuwqI">프로미스나인 PLAYLIST</option>
+          <option value="f6ZMa2X3ASg">멈춘 시간 속 잠든 너를 찾아가</option>
+          <option value="Sw5dbTlUsog">크리스마스</option>
+          <option value="QvWvmP4FDU0">다이나믹듀오, 리쌍, 슈프림팀, 긱스</option>
+          <option value="3Hr35Kr2aXA">악뮤 킬링보이스</option>
+          <option value="wDfqXR_5yyQ">아이유 킬링보이스</option>
+          <option value="5e7qMOZvgwg">10cm 킬링보이스 PT.1</option>
+          <option value="qb17TexmrWU">10cm 킬링보이스 PT.2</option>
+          <option value="jyKbxzmxiKY">2010년 초반 케이팝</option>
+          <option value="JgQbSpvG1TI">동물의 숲 나비보벳따우 등</option>
+          <option value="4COuIzK7NmY">러블리즈</option>
+          <option value="j5Ugu05HdiY">QWER</option>
+          <option value="NKwqbPY5GMs">유다빈밴드</option>
+          <option value="sRfgfnyXDJM">그 시절 우리는 모두 선택받은 아이였다</option>
+          <option value="kBNneIgJ0CI">아이유</option>
+          <option value="R2zKgztMnTM">보이넥스트도어 노래 모음</option>
+          <option value="4749dbGTNxw">서동현</option>
+          <option value="cV2zpig7Dv4">이하이 &amp; 백예린</option>
+          <option value="u_nc-t4oHfw">볼빨간사춘기 킬링보이스</option>
+          <option value="uiFiX9SVGMo">인피니트 킬링벌스</option>
+          <option value="5C3f01ZiovA">FT아일랜드 킬링벌스</option>
+          <option value="HdklgbUejKE">지코</option>
+          <option value="c9f4nbbsrO4">GD</option>
+          <option value="nTd71RjAk2w">그 시절 드라마 OST</option>
+          <option value="LJJ9RVSDASE">박진영 킬링보이스</option>
+          <option value="u7WPxojqnHg">크러쉬 킬링벌스</option>
+          <option value="j2OctFhK4MQ">여름 필수 플리</option>
+          <option value="c0c1KcvxJzw">블랙핑크</option>
+          <option value="AhtFPe1FSDA">워너원 플리</option>
+          <option value="11AWYjX_Xjk">아일릿 플리</option>
+          <option value="HaTcSa6bReQ">도깨비 OST 전곡</option>
+          <option value="aQnklwWmnAw">시차에서부터 시차까지</option>
+          <option value="C9LNocG4Z0w">애쉬아일랜드, 빅나티, dori, 파테코</option>
+        </select>
+      </div>
+
+
+
+      <!-- 차분한 노래 -->
+      <div class="music-list-container">
+        <label for="calm-music">🌿 차분한 노래</label>
+        <select id="calm-music" size="5">
+          <option value="">노래를 선택하세요</option>
+          <option value="ishEghqlppE">2000년대 초반 발라드</option>
+          <option value="xDv9XZc8VTQ">HYBS</option>
+          <option value="wo7qRZ8rQ5A">MC 더 맥스</option>
+          <option value="EnsnVmBmrUI">sg워너비</option>
+          <option value="-0JJvgTYWRs">검정치마</option>
+          <option value="TMSdK5YTiww">기억을 걷는 시간, 그 뒤에 남은 노래들</option>
+          <option value="CfyNJabT9zE">너드커넥션 플리</option>
+          <option value="sEKFI5fC_ls">다비치 2025</option>
+          <option value="i420Hzts21k">드라마 OST</option>
+          <option value="f4jS6yW83MU">멜로망스, 폴킴, 볼빨간사춘기 등</option>
+          <option value="s-JK1qxx6nM">백예린</option>
+          <option value="w9-D53shGXQ">박효신 노래 모음</option>
+          <option value="BTV0MSYzUTU">성관계 후 흡연</option>
+          <option value="x7J7DxrUKq8">쏠</option>
+          <option value="jixVc4jww-k">인디 (정새벽, 밤마루 등)</option>
+          <option value="dFPKgG7SbIk">인생 드라마·영화 OST 모아 봅니다</option>
+          <option value="S-xNeTgR75M">음악대장</option>
+          <option value="1fsJrOaZDEM">추억의 노래 모음</option>
+          <option value="8a27HVWTd3o">코노 애창곡</option>
+          <option value="KRZIahb1VEQ">크러쉬 추천 Playlist</option>
+          <option value="YsWaftG0D6U">팝송</option>
+          <option value="zE0kyw5vXzA">학창시절 MP3에 담아둔 15곡</option>
+          <option value="xcFNjddCvAo">헤이즈</option>
+          <option value="iXTxoZ0M0QY">한로로 노래 모음</option>
+          <option value="JvCZE4bp0js">백예린</option>
+          <option value="2xrC70Zt3lM">비 오는 날 듣는 플리</option>
+          <option value="CRTpdIrftAM">비긴어게인 고막 남친 플레이리스트</option>
+          <option value="JItSrpgc_RY">로이킴 플리</option>
+          <option value="SsZKYrlI0Mk">헤이즈 플리</option>
+          <option value="wq9N4XK_6zM">노래방 18번곡 노래 모음</option>
+          <option value="hn4XiirKdNE">멜로망스 킬링보이스</option>
+          <option value="Vo1bTkDALpU">노을 킬링보이스</option>
+          <option value="RyFEWrif2rA">카더가든 킬링보이스</option>
+          <option value="JbUSH6ZZ1LU">폴킴 킬링보이스</option>
+          <option value="-8SN_xX4nhs">규현 킬링보이스</option>
+          <option value="6RQ-bBdASvk">성시경 킬링보이스</option>
+          <option value="GrzPs0nEXCI">이현 킬링보이스</option>
+          <option value="k02azAGf5ew">양다일 킬링보이스</option>
+          <option value="U3QIEt7jdfM">윤도현 킬링벌스</option>
+          <option value="iibjfV7_n20">신용재 킬링보이스</option>
+          <option value="Iwdq3NtpeFQ">비투비 킬링보이스</option>
+          <option value="Mk-h-I91aq4">버즈 킬링보이스</option>
+          <option value="n239KWMz_wc">임한별</option>
+          <option value="6SF6WYP8LX0">거미, 이우, 오반, 우디</option>
+          <option value="VOj5ISH3_9M">버즈</option>
+          <option value="cBN7T8WjvXc">허각 킬링보이스</option>
+          <option value="WD4jRA8bgcw">딕펑스</option>
+          <option value="NWevJQY2eI8">도리</option>
+          <option value="RO4pO4WXuz0">만약에 우리 플레이리스트</option>
+          <option value="Ks12m61p1cg">오존 플레이리스트 모음</option>
+          <option value="ucMbsxYdE2E">인디 플리</option>
+          <option value="6iLczIQ83dg">인디 플리 2</option>
+          <option value="C9LNocG4Z0w">감성 힙합</option>
+          <option value="zWe4j7Yu6cE">살아보지 못한 시간들 | 감성힙합</option>
+          <option value="CIYHrLBz1UA">빌보드 핫100 1위 노래 무대 모음</option>
+          <option value="IzOeYCGkg10">잔나비 플리</option>
+          <option value="301hEkBFN4o">잔나비 SOUND OF MUSIC PT.1</option>
+          <option value="cKO4UZJG4TE">잔나비 노래 모음</option>
+          <option value="v7AvxgvxkxM">죠지</option>
+          <option value="6c_BS92ZXeE">죠지, 폴블랑코 등</option>
+          <option value="YZX10jucVLs">감성힙합 플레이리스트</option>
+          <option value="oT9aBehUCTI">크러쉬 잊어버리지마 외 9곡</option>
+          <option value="NsI3qGjg1vk">포스트 말론 노래 모음</option>
+          <option value="NRZ1BYcN0m8">혁오</option>
+          <option value="qt_vrphUK50">호불호 없는 인디</option>
+          <option value="k652OzxPjQ0">존박 커버 모음</option>
+          <option value="EQ4fCHJIfbw">SZA</option>
+          <option value="dvOQpvxHz2I">SAY YES</option>
+          <option value="xTSfO4dWZ58">XIONT</option>
+          <option value="ZafGHW8s7Xw">로제 노래 모음</option>
+        </select>
+      </div>
+
+
+    </div>
+
     <div class="youtube-container">
-      <iframe id="youtube-player"    
-        src="https://www.youtube.com/embed/TMSdK5YTiww?enablejsapi=1&autoplay=1&loop=1"
-    
+      <iframe id="youtube-player" src="https://www.youtube.com/embed/?enablejsapi=1&autoplay=1&loop=1"
         frameborder="0" allow="autoplay" allowfullscreen>
       </iframe>
     </div>
@@ -86,11 +259,12 @@
         <button onclick="playSound('musics/bubble3.mp3')">🎵 버블캐논3시🎵</button>
         <button onclick="playSound('musics/bubble4.mp3')">🎵 버블캐논4시🎵</button>
         <button onclick="playSound('musics/breaktime.mp3')">🎵 쉬는시간 방송🎵</button>
+        <button onclick="moveLogin()"> 💊환자 기록💊 </button>
       </div>
     </div>
 
     <div class="footer">
-      © 씨랄라 워터파크 방송 시스템 ver2026.10.18 | copyright -김유민- | <a href="#">비밀링크</a>
+      © 씨랄라 워터파크 방송 시스템 ver2026.12.17 | copyright -김유민- | <a href="#">비밀링크</a>
     </div>
   </div>
 
@@ -98,27 +272,85 @@
   <script>
 
 
-    let player = true;
-    let playerReady = true;
+    let player = null;
+    let playerReady = false;
+
 
     function onYouTubeIframeAPIReady() {
       player = new YT.Player('youtube-player', {
         videoId: '-hMVsGL-4nA',
+        playerVars: {
+          autoplay: 1,
+          loop: 1,
+          playlist: '-hMVsGL-4nA'
+        },
         events: {
-          'onReady': onPlayerReady
+          'onReady': onPlayerReady,
+          'onStateChange': onPlayerStateChange
         }
       });
     }
 
-    function onPlayerReady() {
+
+    // 영상 음향 설정
+    function onPlayerReady(event) {
       playerReady = true;
       event.target.setVolume(35);
-      /*
-        *** 유튜브 볼륨 설정 ***
-        'youtube-player' 의 src에 mute 설정이 되어있다면 제거 후
-        setVolume()의 인자로 0~100 자연수 입력
-      */
     }
+
+
+    // 영상 재생이 종료되었을 때 다시 시작
+    function onPlayerStateChange(event) {
+      if (event.data === YT.PlayerState.ENDED) {
+        console.log("🔄 유튜브 영상 종료 → 처음부터 다시 재생");
+
+        player.seekTo(0);
+        player.playVideo();
+      }
+    }
+
+
+    // Listbox에서 노래를 선택하면 유튜브 영상 변경
+    function changeMusicList(videoId) {
+
+      if (!videoId) return;
+
+      if (!player || !playerReady) {
+        alert('유튜브 플레이어가 아직 준비되지 않았습니다.');
+        return;
+      }
+
+      // 선택한 유튜브 영상 재생
+      player.loadVideoById({
+        videoId: videoId,
+        startSeconds: 0
+      });
+
+      // 반복 재생 설정
+      player.setLoop(true);
+
+      console.log('선택한 노래 재생:', videoId);
+    }
+
+    // 신나는 노래 / 차분한 노래 Listbox 이벤트 연결
+    document.getElementById('exciting-music').addEventListener('change', function () {
+      changeMusicList(this.value);
+
+      // 다른 목록 선택 해제
+      if (this.value) {
+        document.getElementById('calm-music').selectedIndex = 0;
+      }
+    });
+
+    document.getElementById('calm-music').addEventListener('change', function () {
+      changeMusicList(this.value);
+
+      // 다른 목록 선택 해제
+      if (this.value) {
+        document.getElementById('exciting-music').selectedIndex = 0;
+      }
+    });
+
 
 
     function postToYouTube(command) {
@@ -168,49 +400,55 @@
       }
         */
 
-      // 11~16시 쉬는시간 방송
-      if (minutes === 47 && seconds === 0 && hours >= 11 && hours <= 16) {
+      // 11~17시 쉬는시간 시작 방송
+      if (minutes === 47 && seconds === 0 && hours >= 11 && hours <= 17) {
         showAlert("쉬는 시간 방송 시작");
         playSound('musics/breaktime.mp3', () => { });
-        console.log(`🕒 쉬는 시간 방송 시작 시각 → ${hours}시 ${minutes}분 ${seconds}초`);
+        console.log(`🕒 쉬는시간 방송 시작 시각 → ${hours}시 ${minutes}분 ${seconds}초`);
+      }
+
+      // 11~17시 쉬는시간 종료 휘슬
+      if (minutes === 59 && seconds === 0 && hours >= 11 && hours <= 17) {
+        showAlert("쉬는 시간 방송 시작");
+        playSound('musics/start.mp3', () => { });
+        console.log(`🕒 쉬는시간 종료 휘슬 방송 시작 시각 → ${hours}시 ${minutes}분 ${seconds}초`);
       }
 
 
-      
       // 버블캐논 방송 : 성수기 주말에 실행(토/일)
       // 버블2시 26분 방송
-      if (
-        minutes === 26 && seconds === 0 && hours === 14
-      ) {
-        showAlert("버블 캐논 방송 시작");
-        playSound('musics/bubble2.mp3', () => { });
-        console.log(`🕒 버블 캐논 방송 시작 시각 → ${hours}시 ${minutes}분 ${seconds}초`);
-      }
-      
-      
-      
+        if (
+          minutes === 26 && seconds === 0 && hours === 14 && (now.getDay() >=  0 && now.getDay() <= 6)
+        ) {
+          showAlert("버블 캐논 방송 시작");
+          playSound('musics/bubble2.mp3', () => { });
+          console.log(`🕒 버블 캐논 방송 시작 시각 → ${hours}시 ${minutes}분 ${seconds}초`);
+        }
+
+
+
       // 버블캐논 방송: 비수기 주말 & 성수기 평일에 실행(월~금)
       // 버블3시 26분 방송
       // if (
-      //   minutes === 26 && seconds === 0 && hours === 15 && now.getDay() >= 1 && now.getDay() <= 5
+      //   minutes === 26 && seconds === 0 && hours === 15
       // ) {
       //   showAlert("버블 캐논 방송 시작");
-      //   playSound('musics/bubble3.mp3', () => {});
+      //   playSound('musics/bubble3.mp3', () => { });
       //   console.log(`🕒 버블 캐논 방송 시작 시각 → ${hours}시 ${minutes}분 ${seconds}초`);
       // }
-      
 
-      
+
+
       // 버블캐논 방송 : 성수기 주말에 실행(토/일)
       // 버블4시 26분 방송
-      if (
-        minutes === 26 && seconds === 0 && hours === 16
-      ) {
-        showAlert("버블 캐논 방송 시작");
-        playSound('musics/bubble4.mp3', () => { });
-        console.log(`🕒 버블 캐논 방송 시작 시각 → ${hours}시 ${minutes}분 ${seconds}초`);
-      }
-      
+        if (
+          minutes === 26 && seconds === 0 && hours === 16 && (now.getDay() >=0 && now.getDay() <= 6)
+        ) {
+          showAlert("버블 캐논 방송 시작");
+          playSound('musics/bubble4.mp3', () => { });
+          console.log(`🕒 버블 캐논 방송 시작 시각 → ${hours}시 ${minutes}분 ${seconds}초`);
+        }
+
 
       /*
       // 푸드코트 주문마감 5시 20분 방송 (6시로 수정 필요)
@@ -228,13 +466,6 @@
       //   console.log(`🕒 오래 잠수하기 방송 시작 시각 → ${hours}시 ${minutes}분 ${seconds}초`);
       //  }
 
-      //17시 쉬는 시간 방송
-      if (minutes === 47 && seconds === 0 && hours === 17) {
-        showAlert("쉬는 시간 방송 시작");
-        playSound('musics/breaktime.mp3', () => { });
-        console.log(`🕒 쉬는 시간 방송 시작 시각 → ${hours}시 ${minutes}분 ${seconds}초`);
-
-      }
 
       //마감 전 방송
       if (minutes === 47 && seconds === 35 && hours === 17) {
@@ -244,7 +475,7 @@
       }
 
       /*
-      //**8월 17일 이후 주석 처리**
+      //**2025년 8월 17일 이후 주석 처리 -> 성수기 20시 마감 전 방송용**
       //18시 쉬는 시간 방송 이후 마감 전 방송
       if (minutes === 47 && seconds === 0 && hours === 18) {
         showAlert("쉬는 시간 방송 시작");
@@ -272,6 +503,7 @@
         playSound('musics/highlight.mp3');
         console.log(`🕒 하이라이트 방송 시작 시각 → ${hours}시 ${minutes}분 ${seconds}초`);
       }
+
     }
 
 
@@ -308,11 +540,11 @@
       alert("홈페이지로 이동합니다");
       window.open("http://www.sealala.com/", "_blank");
     }
-
+    //환자기록 이동 메서드
     function moveLogin() {
       window.open("login.html", "_blank");
     }
-
+    //쓰레기통 체크 메서드
     function updateSelectedTrash() {
       const checkboxes = document.querySelectorAll('input[name="trashBin"]');
       const selectedContent = document.getElementById('selected-trash-content');
@@ -349,11 +581,41 @@
       });
     }
 
+    // 현재 시간 표시 메서드
+    function updateCurrentTime() {
+      const now = new Date();
+
+      const date = now.toLocaleDateString('ko-KR', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        weekday: 'long'
+      });
+
+      const time = now.toLocaleTimeString('ko-KR', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+
+      document.getElementById('current-date').textContent = date;
+      document.getElementById('current-time').textContent = time;
+    }
+
+    // 최초 실행
+    updateCurrentTime();
+
+    // 1초마다 시간 갱신
+    setInterval(updateCurrentTime, 1000);
+
     // window.onload 함수 수정
     window.onload = function () {
       addCheckboxListeners();
       updateSelectedTrash();
     };
+
+
   </script>
 </body>
 

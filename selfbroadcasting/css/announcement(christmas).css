@@ -1,0 +1,757 @@
+/* ==========================================================
+   씨랄라 워터파크 방송 시스템 — announcement.css (🎄 크리스마스 에디션)
+   컨셉: 눈 내리는 크리스마스 이브의 관제 화면
+   - 전나무 숲 초록 배경 + 눈 내리는 효과
+   - 크랜베리 레드 / 골드 / 눈 흰색 포인트
+   - 헤더 전구 줄, 캔디케인 줄무늬, 선물 리본 버튼
+   ※ 이 파일 하나만 교체하면 됩니다 (christmas.css는 불필요)
+   ========================================================== */
+
+:root {
+  --night: #072a1f;
+  --pine: #0e3f2f;
+  --pine-2: #17694b;
+  --cranberry: #c0262f;
+  --cranberry-dk: #8f1a22;
+  --gold: #f4c542;
+  --snow: #ffffff;
+  --cream: #fff8ec;
+  --mint: #5cf0b4;
+  --line: #e7d9bd;
+  --ink: #2a1a14;
+  --ink-soft: #7a6a5a;
+  --shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--ink);
+  line-height: 1.5;
+  background:
+    radial-gradient(ellipse at 50% 0, #1d7a56 0, transparent 60%),
+    radial-gradient(ellipse at 50% 100%, rgba(192, 38, 47, 0.35) 0, transparent 55%),
+    var(--night);
+  background-attachment: fixed;
+}
+
+/* ---------- 눈 내리는 효과 (클릭은 통과) ---------- */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+body::before {
+  background:
+    radial-gradient(circle, #fff 0 2px, transparent 3px) 20px 30px / 160px 160px,
+    radial-gradient(circle, #fff 0 3px, transparent 4px) 110px 100px / 240px 240px,
+    radial-gradient(circle, #fff 0 2px, transparent 3px) 60px 170px / 200px 200px;
+  animation: snow-a 12s linear infinite;
+}
+
+body::after {
+  background:
+    radial-gradient(circle, #fff 0 4px, transparent 5px) 40px 60px / 320px 320px,
+    radial-gradient(circle, #fff 0 3px, transparent 4px) 200px 20px / 280px 280px,
+    radial-gradient(circle, #fff 0 5px, transparent 6px) 90px 140px / 400px 400px;
+  filter: blur(0.6px);
+  opacity: 0.9;
+  animation: snow-b 20s linear infinite;
+}
+
+@keyframes snow-a {
+  to { background-position: 20px 190px, 110px 340px, 60px 370px; }
+}
+
+@keyframes snow-b {
+  to { background-position: 40px 380px, 200px 300px, 90px 540px; }
+}
+
+/* ---------- 전체 레이아웃 (데스크탑) ----------
+   [            헤더            ]
+   [  유튜브 플레이어  | 시계    ]
+   [  신나는 노래  |  차분한 노래  ]
+   [ 특이사항 | 쓰레기통 | 버튼   ]
+   [            푸터            ]
+*/
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-rows: auto 1fr auto auto auto;
+  grid-template-areas:
+    "top    top"
+    "player clock"
+    "music  music"
+    "middle middle"
+    "footer footer";
+  gap: 20px;
+}
+
+.top                      { grid-area: top; }
+.current-time-container   { grid-area: clock; }
+.status-indicator         { grid-area: top; }
+.youtube-container        { grid-area: player; }
+.youtube-search-container { grid-area: music; }
+.middle                   { grid-area: middle; }
+.footer                   { grid-area: footer; }
+
+/* ---------- 헤더: 캔디케인 테두리 + 전구 줄 + 눈 쌓인 바닥 ---------- */
+.top {
+  position: relative;
+  min-height: 170px;
+  padding: 24px 260px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: clamp(24px, 3.2vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22 Q 40 4 90 18 T 200 16 T 320 20 T 440 14 T 560 22 T 680 14 T 800 20 T 920 16 T 1040 22 T 1200 14 V40 H0Z' fill='%23ffffff'/%3E%3C/svg%3E") bottom / 100% 30px no-repeat,
+    radial-gradient(circle at 12% 30%, rgba(255, 255, 255, 0.16) 0, transparent 40%),
+    linear-gradient(120deg, var(--cranberry-dk) 0%, var(--cranberry) 45%, var(--pine-2) 100%);
+  border-bottom: 0;
+  border-radius: 0 0 26px 26px;
+  box-shadow:
+    0 0 0 5px var(--gold),
+    0 12px 30px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+/* 반짝이는 전구 줄 */
+.top::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 36px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 15px 18px, #ff4d58 0 6px, transparent 7px) 0 0 / 120px 36px,
+    radial-gradient(circle at 45px 22px, #ffd45c 0 6px, transparent 7px) 0 0 / 120px 36px,
+    radial-gradient(circle at 75px 18px, #5cf0b4 0 6px, transparent 7px) 0 0 / 120px 36px,
+    radial-gradient(circle at 105px 22px, #ffffff 0 6px, transparent 7px) 0 0 / 120px 36px,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 36' preserveAspectRatio='none'%3E%3Cpath d='M0 11 Q 30 26 60 13 T 120 11' fill='none' stroke='%23051a12' stroke-width='2'/%3E%3C/svg%3E") 0 0 / 120px 36px;
+  filter: drop-shadow(0 0 6px rgba(255, 224, 130, 0.85));
+  animation: twinkle 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.5; }
+  to   { opacity: 1; }
+}
+
+.image_box {
+  position: absolute;
+  top: 50%;
+  left: 28px;
+  width: 170px;
+  height: 56px;
+  transform: translateY(-40%);
+  background: url('./images/sealalamark.png') left center / contain no-repeat;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+}
+
+.top button {
+  position: absolute;
+  top: 50%;
+  right: 28px;
+  transform: translateY(-5%);
+  width: 210px;
+  height: 46px;
+  border: 2px solid var(--gold);
+  border-radius: 999px;
+  background: rgba(7, 42, 31, 0.55);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background 0.2s, color 0.2s;
+}
+
+.top button:hover {
+  background: var(--gold);
+  color: var(--cranberry-dk);
+}
+
+/* ---------- 방송 알림 토스트 ---------- */
+#custom-alert {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: none;
+  padding: 16px 28px;
+  border-radius: 14px;
+  border: 3px solid var(--gold);
+  background: var(--cranberry);
+  color: #fff;
+  font-size: 19px;
+  font-weight: 700;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  animation: toast-in 0.45s ease;
+}
+
+#custom-alert::before {
+  content: '🔔 ';
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, -24px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* ---------- 현재 시간 (골드 전광판 + 선물 리본) ---------- */
+.current-time-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 36px 16px 24px;
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(circle at 50% 0, rgba(244, 197, 66, 0.3) 0, transparent 65%),
+    linear-gradient(160deg, var(--pine) 0%, var(--night) 100%);
+  border: 3px solid var(--gold);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.current-time-container::before {
+  content: '⭐';
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 34px;
+  filter: drop-shadow(0 0 10px var(--gold));
+}
+
+#current-date {
+  font-size: 17px;
+  font-weight: 500;
+  color: #f6e3b0;
+}
+
+#current-time {
+  font-size: clamp(44px, 5vw, 60px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  color: #fff;
+  text-shadow: 0 0 22px rgba(244, 197, 66, 0.85);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 시스템 상태 (헤더 우측 상단) ---------- */
+.status-indicator {
+  position: relative;
+  z-index: 2;
+  align-self: start;
+  justify-self: end;
+  margin: 16px 28px 0 0;
+  width: 210px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(7, 42, 31, 0.55);
+  border: 1px solid rgba(244, 197, 66, 0.7);
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+.status-indicator .dot {
+  position: relative;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--mint);
+}
+
+.status-indicator .dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--mint);
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0%   { transform: scale(1);   opacity: 0.9; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+.status-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+  text-shadow: none;
+}
+
+/* ---------- 유튜브 플레이어: 캔디케인 액자 ---------- */
+.youtube-container {
+  padding: 12px;
+  background:
+    repeating-linear-gradient(45deg, var(--cranberry) 0 14px, #fff 14px 28px);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+#youtube-player {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 14px;
+  background: #000;
+}
+
+/* ---------- 노래 선택 ---------- */
+.youtube-search-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.music-list-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 26px 18px 20px;
+  background: var(--cream);
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* 캔디케인 줄무늬 띠 */
+.music-list-container::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 10px;
+  background: repeating-linear-gradient(45deg, var(--cranberry) 0 10px, #fff 10px 20px);
+}
+
+.music-list-container:nth-child(2)::before {
+  background: repeating-linear-gradient(45deg, var(--pine-2) 0 10px, #fff 10px 20px);
+}
+
+.music-list-container label {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--cranberry-dk);
+}
+
+.music-list-container:nth-child(2) label {
+  color: var(--pine-2);
+}
+
+.music-list-container select {
+  width: 100%;
+  height: 220px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.music-list-container select option {
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+
+.music-list-container select option:hover {
+  background: #fde7e5;
+}
+
+.music-list-container select option:checked {
+  background: var(--cranberry) linear-gradient(0deg, var(--cranberry), var(--cranberry));
+  color: #fff;
+  font-weight: 600;
+}
+
+.music-list-container:nth-child(2) select option:hover {
+  background: #dff3e8;
+}
+
+.music-list-container:nth-child(2) select option:checked {
+  background: var(--pine-2) linear-gradient(0deg, var(--pine-2), var(--pine-2));
+}
+
+/* ---------- 하단: 특이사항 / 쓰레기통 / 방송 버튼 ---------- */
+.middle {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 240px;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.notes-container {
+  display: flex;
+}
+
+textarea {
+  width: 100%;
+  min-height: 320px;
+  padding: 20px;
+  border: 2px solid var(--gold);
+  border-left: 10px solid var(--cranberry);
+  border-radius: 14px;
+  background: #fffdf4;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.7;
+  resize: vertical;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea::placeholder {
+  color: #a8832c;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--pine-2);
+  border-left-color: var(--cranberry);
+  box-shadow: 0 0 0 4px rgba(244, 197, 66, 0.45);
+}
+
+.trash-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  background: var(--cream);
+  border: 2px solid var(--gold);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.trash-container h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--pine-2);
+}
+
+.trash-container h3::before {
+  content: '🎁 ';
+}
+
+.trash-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.trash-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.trash-option:hover,
+.trash-option:has(input:checked) {
+  background: #fde7e5;
+  border-color: var(--cranberry);
+}
+
+.trash-option input[type="checkbox"] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--cranberry);
+}
+
+.trash-option label {
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.selected-trash {
+  flex: 1;
+  min-height: 90px;
+  padding: 12px 14px;
+  background: #f1f7ee;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.selected-trash-title {
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: var(--pine-2);
+}
+
+.selected-trash-item {
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.no-selection {
+  color: var(--ink-soft);
+}
+
+/* 방송 버튼: 선물 상자 + 금빛 리본 */
+.buttons-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.middle button {
+  position: relative;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+}
+
+/* 세로 리본 */
+.middle button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 14px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, rgba(244, 197, 66, 0.55), rgba(255, 236, 160, 0.55), rgba(244, 197, 66, 0.55));
+  pointer-events: none;
+}
+
+.middle button:nth-of-type(1) { background: var(--cranberry); }
+.middle button:nth-of-type(2) { background: var(--pine-2); }
+.middle button:nth-of-type(3) { background: var(--cranberry-dk); }
+
+/* 쉬는시간 방송 */
+.middle button:nth-of-type(4) {
+  background: var(--gold);
+  color: var(--cranberry-dk);
+}
+
+.middle button:nth-of-type(4)::before {
+  background: linear-gradient(90deg, rgba(192, 38, 47, 0.5), rgba(255, 90, 100, 0.5), rgba(192, 38, 47, 0.5));
+}
+
+/* 환자 기록 */
+.middle button:nth-of-type(5) {
+  margin-top: 6px;
+  background: var(--pine);
+  border: 2px solid var(--gold);
+}
+
+.middle button:nth-of-type(5)::before {
+  display: none;
+}
+
+.middle button:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+.middle button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- 푸터 ---------- */
+.footer {
+  padding: 22px 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: #cfe4d8;
+  border-top: 2px dashed rgba(244, 197, 66, 0.55);
+}
+
+.footer::before {
+  content: '🎄 ⛄ 🎅 ⛄ 🎄';
+  display: block;
+  margin-bottom: 8px;
+  font-size: 18px;
+  letter-spacing: 6px;
+}
+
+.footer a {
+  color: #cfe4d8;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+/* ---------- 키보드 포커스 / 모션 줄이기 ---------- */
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================
+   반응형
+   ========================================================== */
+
+/* 태블릿: 플레이어 아래로 */
+@media (max-width: 1000px) {
+  .container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-template-areas:
+      "top    top"
+      "clock  clock"
+      "player player"
+      "music  music"
+      "middle middle"
+      "footer footer";
+  }
+
+  .top {
+    padding: 110px 24px 44px;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .image_box {
+    top: 56px;
+    left: 24px;
+    transform: none;
+  }
+
+  .top button {
+    top: 64px;
+    right: 24px;
+    transform: none;
+    width: 180px;
+    height: 42px;
+  }
+
+  .status-indicator {
+    margin: 46px 24px 0 0;
+    width: 180px;
+  }
+
+  .middle {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .notes-container {
+    grid-column: 1 / -1;
+  }
+
+  textarea {
+    min-height: 200px;
+  }
+}
+
+/* 모바일 */
+@media (max-width: 640px) {
+  .container {
+    padding: 0 14px 24px;
+    gap: 14px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "top"
+      "clock"
+      "player"
+      "music"
+      "middle"
+      "footer";
+  }
+
+  .top {
+    font-size: 22px;
+    padding-top: 120px;
+  }
+
+  .top button {
+    width: 160px;
+    font-size: 13px;
+    right: 14px;
+  }
+
+  .status-indicator {
+    width: 160px;
+    margin-right: 14px;
+  }
+
+  .image_box {
+    width: 130px;
+  }
+
+  #youtube-player {
+    min-height: 200px;
+  }
+
+  .youtube-search-container,
+  .middle {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .music-list-container select {
+    height: 180px;
+  }
+}
